@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large dataset (>100MB GitHub limit)
+data/creditcard.csv
+*.csv.bak
+
+# Local backup archives
+backup/*.zip
+
+# OS
+Thumbs.db
+.DS_Store
