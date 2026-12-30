@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A130E113 信用卡交易異常偵測系統 | 2026-12-30</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">A130E113_CreditCardAnomalyDetection_20261230_AGY</div>
+      <h1>信用卡交易異常偵測成果展示網站</h1>
+      <p class="subtitle">
+        10 種經典演算法（含 Random Forest、Extra Trees、AdaBoost、HistGradientBoosting）× 3 種採樣策略（Original / SMOTE / ADASYN）= <strong>30 種模型</strong><br />
+        進階降維測試：<strong>PCA / t-SNE / UMAP</strong> 搭配最佳基礎模型
+      </p>
+      <div id="kpi-row" class="kpi-row"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card notice">
+      <h3>部署架構說明</h3>
+      <p>
+        本靜態頁面可一鍵部署至 <strong>GitHub Pages / Firebase Hosting / Cloudflare Pages</strong>。
+        由於靜態平台無法直接常駐執行 Python Gradio / FastAPI，即時推論功能可填入您啟動的本機或雲端 FastAPI 服務網址（預設 <code>http://127.0.0.1:8000</code>）。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>即時異常偵測 API 測試介面</h2>
+      <div class="api-controls">
+        <label>FastAPI 後端網址：
+          <input id="api-url" type="text" value="http://127.0.0.1:8000" />
+        </label>
+        <label>測試樣本：
+          <select id="sample-select"></select>
+        </label>
+        <label>判定門檻：<span id="thresh-val">0.50</span>
+          <input id="threshold-input" type="range" min="0.05" max="0.95" step="0.01" value="0.50" />
+        </label>
+        <button id="predict-btn">送出預測</button>
+      </div>
+      <div id="predict-result" class="result-box">尚未執行預測。請選擇樣本並點擊「送出預測」。</div>
+      <textarea id="sample-json" rows="7" readonly></textarea>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>第一階段：30 種模型實驗結果排行（依 F1-Score）</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-strat="ALL">全部 (30)</button>
+          <button class="filter-btn" data-strat="Original">Original</button>
+          <button class="filter-btn" data-strat="SMOTE">SMOTE</button>
+          <button class="filter-btn" data-strat="ADASYN">ADASYN</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="models-table">
+          <thead>
+            <tr>
+              <th>#</th><th>演算法</th><th>中文</th><th>類別</th><th>策略</th>
+              <th>Precision</th><th>Recall</th><th>F1-Score</th><th>ROC-AUC</th><th>PR-AUC</th><th>訓練秒數</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第二階段：進階降維實驗（PCA / t-SNE / UMAP）</h2>
+      <p class="note">註：<code>t-SNE (2D)*</code> 因 scikit-learn 不支援 <code>transform()</code>，於 20,000 筆分層子集採轉導式嵌入對照；PCA 與 UMAP 皆僅在訓練集 <code>fit()</code>。</p>
+      <div class="table-wrap">
+        <table id="dr-table">
+          <thead>
+            <tr>
+              <th>降維方法</th><th>演算法</th><th>策略</th><th>模式</th>
+              <th>Precision</th><th>Recall</th><th>F1-Score</th><th>ROC-AUC</th><th>PR-AUC</th><th>降維秒數</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>實驗視覺化圖表（13 張）</h2>
+      <div class="chart-grid" id="chart-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      學號：A130E113 ｜ 專案：A130E113_CreditCardAnomalyDetection_20261230_AGY ｜ 日期：2026-12-30
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# 核心資料處理與機器學習
+numpy>=1.24,<2.0
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+imbalanced-learn>=0.11
+umap-learn>=0.5.5
+joblib>=1.3
+
+# 視覺化
+matplotlib>=3.7
+Pillow>=10.0
+
+# 網站與 API 服務（輕量經典框架）
+gradio>=4.0,<6.0
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.0
+
+# 報告產出（PPT / Word）
+python-pptx>=0.6.23
+python-docx>=1.1.0
+
+# 資料集下載與 HTTP
+requests>=2.31
